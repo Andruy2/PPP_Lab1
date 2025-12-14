@@ -1,0 +1,152 @@
+<html>
+<head>
+<title>Main.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Main.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">math</span><span class="s2">.</span><span class="s1">BigDecimal</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">math</span><span class="s2">.</span><span class="s1">RoundingMode</span><span class="s2">;</span>
+
+<span class="s0">class </span><span class="s1">Bank </span><span class="s2">{</span>
+    <span class="s0">private </span><span class="s1">String name</span><span class="s2">;</span>
+    <span class="s0">private int </span><span class="s1">numberOfDeposits</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">BigDecimal deposit</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">BigDecimal interestRate</span><span class="s2">;</span>
+    <span class="s0">private boolean </span><span class="s1">dataValid </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">String getName</span><span class="s2">() {</span>
+        <span class="s0">return this</span><span class="s2">.</span><span class="s1">name</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setName</span><span class="s2">(</span><span class="s1">String name</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">name </span><span class="s2">= </span><span class="s1">name</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public int </span><span class="s1">getNumberOfDeposits</span><span class="s2">() {</span>
+        <span class="s0">return this</span><span class="s2">.</span><span class="s1">numberOfDeposits</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setNumberOfDeposits</span><span class="s2">(</span><span class="s1">String numberOfDepositsStr</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s0">int </span><span class="s1">numberOfDeposits </span><span class="s2">= </span><span class="s1">Integer</span><span class="s2">.</span><span class="s1">parseInt</span><span class="s2">(</span><span class="s1">numberOfDepositsStr</span><span class="s2">);</span>
+            <span class="s0">this</span><span class="s2">.</span><span class="s1">numberOfDeposits </span><span class="s2">= </span><span class="s1">numberOfDeposits</span><span class="s2">;</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">numberOfDeposits </span><span class="s2">&lt;= </span><span class="s3">0</span><span class="s2">) {</span>
+                <span class="s1">dataValid </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">NumberFormatException e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Ошибка: число выходит за пределы допустимого диапазона int!&quot;</span><span class="s2">);</span>
+            <span class="s1">dataValid </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">BigDecimal getDeposit</span><span class="s2">() {</span>
+        <span class="s0">return this</span><span class="s2">.</span><span class="s1">deposit</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setDeposit</span><span class="s2">(</span><span class="s1">String depositStr</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s0">this</span><span class="s2">.</span><span class="s1">deposit </span><span class="s2">= </span><span class="s0">new </span><span class="s1">BigDecimal</span><span class="s2">(</span><span class="s1">depositStr</span><span class="s2">);</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">deposit</span><span class="s2">.</span><span class="s1">compareTo</span><span class="s2">(</span><span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">) &lt;= </span><span class="s3">0</span><span class="s2">) {</span>
+                <span class="s1">dataValid </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">NumberFormatException </span><span class="s2">| </span><span class="s1">ArithmeticException e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Ошибка: число выходит за пределы допустимого диапазона!&quot;</span><span class="s2">);</span>
+            <span class="s1">dataValid </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">BigDecimal getInterestRate</span><span class="s2">() {</span>
+        <span class="s0">return this</span><span class="s2">.</span><span class="s1">interestRate</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public void </span><span class="s1">setInterestRate</span><span class="s2">(</span><span class="s1">String interestRateStr</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s0">this</span><span class="s2">.</span><span class="s1">interestRate </span><span class="s2">= </span><span class="s0">new </span><span class="s1">BigDecimal</span><span class="s2">(</span><span class="s1">interestRateStr</span><span class="s2">);</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">interestRate</span><span class="s2">.</span><span class="s1">compareTo</span><span class="s2">(</span><span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">) &lt; </span><span class="s3">0</span><span class="s2">) {</span>
+                <span class="s1">dataValid </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">NumberFormatException </span><span class="s2">| </span><span class="s1">ArithmeticException e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Ошибка: число выходит за пределы допустимого диапазона!&quot;</span><span class="s2">);</span>
+            <span class="s1">dataValid </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">BigDecimal paymentAmount</span><span class="s2">(</span><span class="s1">String yearsStr</span><span class="s2">) {</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">dataValid</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Введите только положительные числа!&quot;</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s0">int </span><span class="s1">years </span><span class="s2">= </span><span class="s1">Integer</span><span class="s2">.</span><span class="s1">parseInt</span><span class="s2">(</span><span class="s1">yearsStr</span><span class="s2">);</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">years </span><span class="s2">&lt;= </span><span class="s3">0</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Количество лет должно быть положительным!&quot;</span><span class="s2">);</span>
+
+                <span class="s0">return </span><span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">;</span>
+            <span class="s2">}</span>
+
+            <span class="s1">BigDecimal multiplier </span><span class="s2">= </span><span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">ONE</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span>
+                    <span class="s1">interestRate</span><span class="s2">.</span><span class="s1">divide</span><span class="s2">(</span><span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s3">100</span><span class="s2">), </span><span class="s3">10</span><span class="s2">, </span><span class="s1">RoundingMode</span><span class="s2">.</span><span class="s1">HALF_UP</span><span class="s2">)</span>
+            <span class="s2">);</span>
+
+            <span class="s1">BigDecimal finalAmountPerDeposit </span><span class="s2">= </span><span class="s1">deposit</span><span class="s2">.</span><span class="s1">multiply</span><span class="s2">(</span>
+                    <span class="s1">multiplier</span><span class="s2">.</span><span class="s1">pow</span><span class="s2">(</span><span class="s1">years</span><span class="s2">)</span>
+            <span class="s2">);</span>
+
+            <span class="s0">return </span><span class="s1">finalAmountPerDeposit</span><span class="s2">.</span><span class="s1">multiply</span><span class="s2">(</span>
+                    <span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">valueOf</span><span class="s2">(</span><span class="s1">numberOfDeposits</span><span class="s2">)</span>
+            <span class="s2">).</span><span class="s1">setScale</span><span class="s2">(</span><span class="s3">2</span><span class="s2">, </span><span class="s1">RoundingMode</span><span class="s2">.</span><span class="s1">HALF_UP</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">NumberFormatException e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Ошибка: количество лет выходит за пределы допустимого диапазона!&quot;</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">;</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">ArithmeticException e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Ошибка расчета: результат слишком большой!&quot;</span><span class="s2">);</span>
+            <span class="s0">return </span><span class="s1">BigDecimal</span><span class="s2">.</span><span class="s1">ZERO</span><span class="s2">;</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public static class </span><span class="s1">Main </span><span class="s2">{</span>
+        <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) {</span>
+            <span class="s1">Bank bank </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Bank</span><span class="s2">();</span>
+            <span class="s1">bank</span><span class="s2">.</span><span class="s1">setName</span><span class="s2">(</span><span class="s4">&quot;Сбер&quot;</span><span class="s2">);</span>
+
+            <span class="s1">bank</span><span class="s2">.</span><span class="s1">setNumberOfDeposits</span><span class="s2">(</span><span class="s4">&quot;3&quot;</span><span class="s2">);</span>
+            <span class="s1">bank</span><span class="s2">.</span><span class="s1">setDeposit</span><span class="s2">(</span><span class="s4">&quot;1000фытасфыш&quot;</span><span class="s2">);</span>
+            <span class="s1">bank</span><span class="s2">.</span><span class="s1">setInterestRate</span><span class="s2">(</span><span class="s4">&quot;20&quot;</span><span class="s2">);</span>
+
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">bank</span><span class="s2">.</span><span class="s1">dataValid</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Название банка: &quot; </span><span class="s2">+ </span><span class="s1">bank</span><span class="s2">.</span><span class="s1">getName</span><span class="s2">());</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Число депозитов: &quot; </span><span class="s2">+ </span><span class="s1">bank</span><span class="s2">.</span><span class="s1">getNumberOfDeposits</span><span class="s2">());</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Размер депозита: &quot; </span><span class="s2">+ </span><span class="s1">bank</span><span class="s2">.</span><span class="s1">getDeposit</span><span class="s2">());</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Процентная ставка: &quot; </span><span class="s2">+ </span><span class="s1">bank</span><span class="s2">.</span><span class="s1">getInterestRate</span><span class="s2">());</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Общая сумма выплат спустя 2 года: &quot; </span><span class="s2">+ </span><span class="s1">bank</span><span class="s2">.</span><span class="s1">paymentAmount</span><span class="s2">(</span><span class="s4">&quot;2&quot;</span><span class="s2">));</span>
+
+
+            <span class="s2">}</span>
+            <span class="s0">else </span><span class="s2">{</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Введите только положительные, не выходящие за предел числа!&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+
+
+
+
+
+
+</pre>
+</body>
+</html>
